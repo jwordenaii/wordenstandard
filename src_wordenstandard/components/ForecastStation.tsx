@@ -1,5 +1,5 @@
 // =====================================================================
-// ForecastStation — premium two-pane forecast surface
+// ForecastStation â premium two-pane forecast surface
 //
 // Left:  county heatmap (click to drill down)
 // Right: gauge + horizon tabs + per-signal contributions + narrative + badges
@@ -8,7 +8,7 @@
 //   GET  /.netlify/functions/forecast?model=&geo=&horizon=
 //   POST /.netlify/functions/narrate
 //
-// Self-contained — no design-system dependency. Bone-only: not yet wired
+// Self-contained â no design-system dependency. Bone-only: not yet wired
 // into App.jsx so it ships as a tree-shaken module until a route consumes it.
 // =====================================================================
 
@@ -21,9 +21,20 @@ import type {
   ForecastStationProps,
   NarrativeApiResponse,
 } from '../types/forecast-station.types';
+import {
+  publishSignal,
+  subscribeSignal,
+  useSignal,
+} from '../lib/signalGraph';
+import type {
+  BaseSignal,
+  ForecastScoreSignal,
+  IronGridCountyDrilledSignal,
+  Ferrari7aScanSignal,
+} from '../lib/signalGraph';
 
 // ---------------------------------------------------------------------
-// Defaults — primary VA footprint for jworden asphalt operating territory
+// Defaults â primary VA footprint for jworden asphalt operating territory
 // ---------------------------------------------------------------------
 const DEFAULT_GEOS: ForecastGeoCell[] = [
   { fips: '51041', label: 'Chesterfield, VA', region: 'VA' },
@@ -108,7 +119,7 @@ export function ForecastStation({
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Heatmap snapshots — { fips -> score } for the current horizon
+  // Heatmap snapshots â { fips -> score } for the current horizon
   const [heat, setHeat] = useState<Record<string, number | null>>({});
 
   const inflight = useRef<AbortController | null>(null);
@@ -119,7 +130,34 @@ export function ForecastStation({
       const url = `${apiBase}/forecast?model=${encodeURIComponent(defaultModel)}&geo=${encodeURIComponent(geo)}&horizon=${h}`;
       const res = await fetch(url, { method: 'GET' });
       if (!res.ok) throw new Error(`forecast ${res.status}`);
-      return (await res.json()) as ForecastApiResponse;
+      const data = (await res.json()) as ForecastApiResponse;
+
+      // Publish to signal graph for cross-station consumption
+      publishSignal({
+        channel: 'forecast.score.by_geo',
+        publishedAt: new Date().toISOString(),
+        publishedBy: 'ForecastStation',
+        tenantId: 'default',
+        ttlSeconds: 3600,
+        geoFips: data.geo,
+        horizon: data.horizon,
+        score: data.score,
+        model: data.model,
+        coldStart: data.coldStart,
+        generatedAt: data.generatedAt,
+      } as ForecastScoreSignal);
+
+      if (data.coldStart) {
+        publishSignal({
+          channel: 'forecast.cold_start.detected',
+          publishedAt: new Date().toISOString(),
+          publishedBy: 'ForecastStation',
+          tenantId: 'default',
+          ttlSeconds: 86400,
+        } as BaseSignal);
+      }
+
+      return data;
     },
     [apiBase, defaultModel],
   );
@@ -141,7 +179,17 @@ export function ForecastStation({
         }),
       });
       if (!res.ok) return null;
-      return (await res.json()) as NarrativeApiResponse;
+      const data = (await res.json()) as NarrativeApiResponse;
+
+      publishSignal({
+        channel: 'forecast.narrative.generated',
+        publishedAt: new Date().toISOString(),
+        publishedBy: 'ForecastStation',
+        tenantId: 'default',
+        ttlSeconds: 3600,
+      } as BaseSignal & { narrative: string; source: string; generatedAt: string });
+
+      return data;
     },
     [apiBase],
   );
@@ -198,6 +246,17 @@ export function ForecastStation({
     };
   }, [horizon, geos, loadForecast]);
 
+  // Cross-station: auto-load forecast when user drills county in IronGrid
+  useEffect(() => {
+    const unsub = subscribeSignal('irongrid.county.drilled', (sig) => {
+      const typed = sig as IronGridCountyDrilledSignal;
+      if (typed.countyFips && typed.countyFips !== activeGeo) {
+        setActiveGeo(typed.countyFips);
+      }
+    });
+    return unsub;
+  }, [activeGeo]);
+
   // ---------- derived ----------
   const activeLabel = useMemo(
     () => geos.find(g => g.fips === activeGeo)?.label ?? activeGeo,
@@ -211,11 +270,14 @@ export function ForecastStation({
   }, [forecast]);
 
   // ---------- render ----------
+  const irongridCounty = useSignal('irongrid.county.drilled');
+  const ferrari7aRecent = useSignal('ferrari_7a.scan.completed');
+
   return (
     <section className="fs-station" data-testid="forecast-station">
       {/* ------------- LEFT: heatmap ------------- */}
       <aside className="fs-panel">
-        <h3>Geography · {horizon}d</h3>
+        <h3>Geography Â· {horizon}d</h3>
         <div className="fs-heatmap-grid">
           {geos.map(g => {
             const s = heat[g.fips];
@@ -238,7 +300,7 @@ export function ForecastStation({
                       style={{ width: `${widthPct}%` }}
                     />
                   </span>
-                  <span className="fs-cell-num">{s == null ? '—' : Math.round(s)}</span>
+                  <span className="fs-cell-num">{s == null ? 'â' : Math.round(s)}</span>
                 </span>
               </button>
             );
@@ -248,6 +310,16 @@ export function ForecastStation({
 
       {/* ------------- RIGHT: drill-down ------------- */}
       <div className="fs-right">
+          {irongridCounty && (
+            <div className="fs-cross-signal-badge">
+              ↳ Driven by IronGrid drill-down: {(irongridCounty as IronGridCountyDrilledSignal).countyName}
+            </div>
+          )}
+          {ferrari7aRecent && (
+            <div className="fs-cross-signal-badge">
+              ↳ Ferrari 7a recent scan: {(ferrari7aRecent as Ferrari7aScanSignal).prospectsCreated} prospects in {(ferrari7aRecent as Ferrari7aScanSignal).zipCode}
+            </div>
+          )}
         {/* Header */}
         <header className="fs-panel fs-head">
           <div className="fs-head-title">
@@ -271,13 +343,13 @@ export function ForecastStation({
         </header>
 
         {/* Error */}
-        {error && <div className="fs-error">Forecast unavailable — {error}</div>}
+        {error && <div className="fs-error">Forecast unavailable â {error}</div>}
 
         {/* Gauge */}
         <div className="fs-panel">
-          <h3>Boom probability · {horizon}-day window</h3>
+          <h3>Boom probability Â· {horizon}-day window</h3>
           {loading && !forecast ? (
-            <div className="fs-loading">Loading forecast…</div>
+            <div className="fs-loading">Loading forecastâ¦</div>
           ) : (
             <div className="fs-gauge">
               <div className="fs-gauge-num">
@@ -293,8 +365,8 @@ export function ForecastStation({
                   />
                 </div>
                 <div className="fs-gauge-meta">
-                  Model: <code>{forecast?.model ?? defaultModel}</code> · Generated:{' '}
-                  {forecast ? new Date(forecast.generatedAt).toLocaleString() : '—'}
+                  Model: <code>{forecast?.model ?? defaultModel}</code> Â· Generated:{' '}
+                  {forecast ? new Date(forecast.generatedAt).toLocaleString() : 'â'}
                 </div>
               </div>
             </div>
@@ -317,14 +389,14 @@ export function ForecastStation({
         <div className="fs-panel">
           <h3>Narrative</h3>
           {!narrative ? (
-            <div className="fs-loading">{loading ? 'Generating…' : 'No narrative yet.'}</div>
+            <div className="fs-loading">{loading ? 'Generatingâ¦' : 'No narrative yet.'}</div>
           ) : (
             <>
               <div className="fs-narr">{narrative.narrative}</div>
               <div className="fs-narr-meta">
                 Source: {narrative.source}
-                {narrative.tokensIn != null && ` · in ${narrative.tokensIn}`}
-                {narrative.tokensOut != null && ` · out ${narrative.tokensOut}`}
+                {narrative.tokensIn != null && ` Â· in ${narrative.tokensIn}`}
+                {narrative.tokensOut != null && ` Â· out ${narrative.tokensOut}`}
               </div>
             </>
           )}
@@ -349,7 +421,7 @@ export function ForecastStation({
                         {cold && <small className="fs-contrib-cold"> cold-start</small>}
                       </div>
                       <div className="fs-contrib-z">
-                        z={c.z.toFixed(2)} · w={c.weightAdj.toFixed(2)}
+                        z={c.z.toFixed(2)} Â· w={c.weightAdj.toFixed(2)}
                       </div>
                     </div>
                     <div className="fs-contrib-bar">
