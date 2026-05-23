@@ -1,0 +1,301 @@
+/* TerritoryScannerStation.css — Ferrari 7a Dark/Amber cockpit */
+.tss-root {
+  background: #0a0a0a;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.tss-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,176,0,0.15);
+}
+
+.tss-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffb000;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.tss-header .tss-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.tss-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tss-controls select,
+.tss-controls input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,176,0,0.2);
+  color: #e0e0e0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.tss-controls select:focus,
+.tss-controls input:focus {
+  border-color: #ffb000;
+}
+
+.tss-controls button {
+  background: linear-gradient(135deg, #ffb000, #ff8c00);
+  color: #0a0a0a;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.tss-controls button:hover {
+  opacity: 0.85;
+}
+
+.tss-body {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  min-height: calc(100vh - 120px);
+}
+
+.tss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: calc(100vh - 140px);
+  padding-right: 8px;
+}
+
+.tss-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tss-list::-webkit-scrollbar-thumb {
+  background: rgba(255,176,0,0.3);
+  border-radius: 2px;
+}
+
+.tss-territory-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,176,0,0.1);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tss-territory-card:hover {
+  background: rgba(255,176,0,0.06);
+  border-color: rgba(255,176,0,0.25);
+}
+
+.tss-territory-card.active {
+  background: rgba(255,176,0,0.08);
+  border-color: #ffb000;
+  box-shadow: 0 0 12px rgba(255,176,0,0.1);
+}
+
+.tss-territory-card .tss-card-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.tss-territory-card .tss-card-region {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+}
+
+.tss-territory-card .tss-card-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tss-card-score.hot {
+  background: rgba(255,59,48,0.15);
+  color: #ff6b6b;
+}
+
+.tss-card-score.warm {
+  background: rgba(255,176,0,0.15);
+  color: #ffb000;
+}
+
+.tss-card-score.cool {
+  background: rgba(0,122,255,0.15);
+  color: #5ac8fa;
+}
+
+.tss-detail {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,176,0,0.1);
+  border-radius: 12px;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.tss-detail h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.tss-detail .tss-detail-region {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+}
+
+.tss-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tss-metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,176,0,0.08);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.tss-metric-card .tss-metric-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffb000;
+}
+
+.tss-metric-card .tss-metric-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tss-signal-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(255,176,0,0.1);
+  color: #ffb000;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.tss-signal-indicator .tss-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffb000;
+  animation: tss-pulse 2s infinite;
+}
+
+@keyframes tss-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.tss-opportunities {
+  margin-top: 20px;
+}
+
+.tss-opportunities h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tss-opp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  transition: background 0.15s;
+}
+
+.tss-opp-row:hover {
+  background: rgba(255,176,0,0.06);
+}
+
+.tss-opp-name {
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+.tss-opp-value {
+  font-weight: 600;
+  color: #ffb000;
+}
+
+.tss-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(255,255,255,0.25);
+  font-size: 1rem;
+  gap: 8px;
+}
+
+.tss-empty-state .tss-empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.4;
+}
+
+@media (max-width: 900px) {
+  .tss-body {
+    grid-template-columns: 1fr;
+  }
+  .tss-list {
+    max-height: 300px;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+  }
+  .tss-territory-card {
+    min-width: 200px;
+    flex-shrink: 0;
+  }
+}
