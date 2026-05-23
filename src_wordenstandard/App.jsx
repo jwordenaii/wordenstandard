@@ -6,10 +6,11 @@ const InvestorROINode = lazy(() => import("./components/InvestorROINode"));
 const ForecastStation = lazy(() => import("./components/ForecastStation"));
 const DispatchWeatherStation = lazy(() => import("./components/DispatchWeatherStation"));
 const RealityEngineNode = lazy(() => import("./components/RealityEngineNode"));
+import { useAllSignals } from "./lib/signalGraph";
 
-/* THE WORDEN STANDARD v4.0 — 9 STATIONS — ALL FUNCTIONAL */
+/* THE WORDEN STANDARD v4.0 â 9 STATIONS â ALL FUNCTIONAL */
 
-const TG={"Paving & Asphalt":{asphalt_res:{l:"Asphalt — Residential",d:145,u:"sqft",du:"in",cl:"$/sqft"},asphalt_com:{l:"Asphalt — Commercial",d:148,u:"sqft",du:"in",cl:"$/sqft"},sealcoat:{l:"Sealcoating",d:0,u:"sqft",du:null,cl:"$/sqft"},crack:{l:"Crack Filling",d:0,u:"lnft",du:null,cl:"$/lnft"},mill:{l:"Milling",d:0,u:"sqft",du:"in",cl:"$/sqft"},stripe:{l:"Striping",d:0,u:"lnft",du:null,cl:"$/lnft"},chip:{l:"Chip Seal",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Concrete":{conc_flat:{l:"Flatwork",d:150,u:"sqft",du:"in",cl:"$/yard"},conc_struct:{l:"Structural",d:150,u:"sqft",du:"in",cl:"$/yard"},conc_stamp:{l:"Stamped",d:0,u:"sqft",du:null,cl:"$/sqft"},conc_curb:{l:"Curb & Gutter",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Sitework":{grade:{l:"Grading",d:0,u:"sqft",du:null,cl:"$/sqft"},excav:{l:"Excavation",d:0,u:"cuyd",du:null,cl:"$/cuyd"},demo:{l:"Demolition",d:0,u:"sqft",du:null,cl:"$/sqft"},drain:{l:"Drainage",d:0,u:"lnft",du:null,cl:"$/lnft"},retain:{l:"Retaining Walls",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Roofing":{roof_shin:{l:"Shingle",d:0,u:"sqft",du:null,cl:"$/square"},roof_metal:{l:"Metal",d:0,u:"sqft",du:null,cl:"$/sqft"},roof_flat:{l:"Flat/TPO",d:0,u:"sqft",du:null,cl:"$/sqft"},gutter:{l:"Gutters",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Electrical":{elec_rough:{l:"Rough-In",d:0,u:"sqft",du:null,cl:"$/sqft"},elec_panel:{l:"Panel",d:0,u:"unit",du:null,cl:"$/panel"},solar:{l:"Solar",d:0,u:"unit",du:null,cl:"$/watt"},ev:{l:"EV Charger",d:0,u:"unit",du:null,cl:"$/unit"}},"Plumbing":{plmb_rough:{l:"Rough-In",d:0,u:"unit",du:null,cl:"$/fixture"},plmb_pipe:{l:"Re-Pipe",d:0,u:"lnft",du:null,cl:"$/lnft"},plmb_sewer:{l:"Sewer",d:0,u:"lnft",du:null,cl:"$/lnft"}},"HVAC":{hvac_sys:{l:"System Install",d:0,u:"unit",du:null,cl:"$/ton"},hvac_duct:{l:"Ductwork",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Carpentry":{frame:{l:"Framing",d:0,u:"sqft",du:null,cl:"$/sqft"},deck:{l:"Decking",d:0,u:"sqft",du:null,cl:"$/sqft"},trim:{l:"Trim",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Masonry":{brick:{l:"Brick/Block",d:0,u:"sqft",du:null,cl:"$/sqft"},stone:{l:"Stone",d:0,u:"sqft",du:null,cl:"$/sqft"},paver:{l:"Pavers",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Painting":{paint_in:{l:"Interior",d:0,u:"sqft",du:null,cl:"$/sqft"},paint_ex:{l:"Exterior",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Landscaping":{land:{l:"Full Install",d:0,u:"sqft",du:null,cl:"$/sqft"},fence:{l:"Fencing",d:0,u:"lnft",du:null,cl:"$/lnft"},tree:{l:"Tree Removal",d:0,u:"unit",du:null,cl:"$/tree"}},"Interior":{drywall:{l:"Drywall",d:0,u:"sqft",du:null,cl:"$/sqft"},floor_hw:{l:"Hardwood",d:0,u:"sqft",du:null,cl:"$/sqft"},floor_tile:{l:"Tile",d:0,u:"sqft",du:null,cl:"$/sqft"},insul:{l:"Insulation",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Specialty":{weld:{l:"Welding",d:0,u:"hr",du:null,cl:"$/hr"},pool:{l:"Pool",d:0,u:"sqft",du:null,cl:"$/sqft"},epoxy:{l:"Epoxy Floor",d:0,u:"sqft",du:null,cl:"$/sqft"},pressure:{l:"Pressure Wash",d:0,u:"sqft",du:null,cl:"$/sqft"}}};
+const TG={"Paving & Asphalt":{asphalt_res:{l:"Asphalt â Residential",d:145,u:"sqft",du:"in",cl:"$/sqft"},asphalt_com:{l:"Asphalt â Commercial",d:148,u:"sqft",du:"in",cl:"$/sqft"},sealcoat:{l:"Sealcoating",d:0,u:"sqft",du:null,cl:"$/sqft"},crack:{l:"Crack Filling",d:0,u:"lnft",du:null,cl:"$/lnft"},mill:{l:"Milling",d:0,u:"sqft",du:"in",cl:"$/sqft"},stripe:{l:"Striping",d:0,u:"lnft",du:null,cl:"$/lnft"},chip:{l:"Chip Seal",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Concrete":{conc_flat:{l:"Flatwork",d:150,u:"sqft",du:"in",cl:"$/yard"},conc_struct:{l:"Structural",d:150,u:"sqft",du:"in",cl:"$/yard"},conc_stamp:{l:"Stamped",d:0,u:"sqft",du:null,cl:"$/sqft"},conc_curb:{l:"Curb & Gutter",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Sitework":{grade:{l:"Grading",d:0,u:"sqft",du:null,cl:"$/sqft"},excav:{l:"Excavation",d:0,u:"cuyd",du:null,cl:"$/cuyd"},demo:{l:"Demolition",d:0,u:"sqft",du:null,cl:"$/sqft"},drain:{l:"Drainage",d:0,u:"lnft",du:null,cl:"$/lnft"},retain:{l:"Retaining Walls",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Roofing":{roof_shin:{l:"Shingle",d:0,u:"sqft",du:null,cl:"$/square"},roof_metal:{l:"Metal",d:0,u:"sqft",du:null,cl:"$/sqft"},roof_flat:{l:"Flat/TPO",d:0,u:"sqft",du:null,cl:"$/sqft"},gutter:{l:"Gutters",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Electrical":{elec_rough:{l:"Rough-In",d:0,u:"sqft",du:null,cl:"$/sqft"},elec_panel:{l:"Panel",d:0,u:"unit",du:null,cl:"$/panel"},solar:{l:"Solar",d:0,u:"unit",du:null,cl:"$/watt"},ev:{l:"EV Charger",d:0,u:"unit",du:null,cl:"$/unit"}},"Plumbing":{plmb_rough:{l:"Rough-In",d:0,u:"unit",du:null,cl:"$/fixture"},plmb_pipe:{l:"Re-Pipe",d:0,u:"lnft",du:null,cl:"$/lnft"},plmb_sewer:{l:"Sewer",d:0,u:"lnft",du:null,cl:"$/lnft"}},"HVAC":{hvac_sys:{l:"System Install",d:0,u:"unit",du:null,cl:"$/ton"},hvac_duct:{l:"Ductwork",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Carpentry":{frame:{l:"Framing",d:0,u:"sqft",du:null,cl:"$/sqft"},deck:{l:"Decking",d:0,u:"sqft",du:null,cl:"$/sqft"},trim:{l:"Trim",d:0,u:"lnft",du:null,cl:"$/lnft"}},"Masonry":{brick:{l:"Brick/Block",d:0,u:"sqft",du:null,cl:"$/sqft"},stone:{l:"Stone",d:0,u:"sqft",du:null,cl:"$/sqft"},paver:{l:"Pavers",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Painting":{paint_in:{l:"Interior",d:0,u:"sqft",du:null,cl:"$/sqft"},paint_ex:{l:"Exterior",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Landscaping":{land:{l:"Full Install",d:0,u:"sqft",du:null,cl:"$/sqft"},fence:{l:"Fencing",d:0,u:"lnft",du:null,cl:"$/lnft"},tree:{l:"Tree Removal",d:0,u:"unit",du:null,cl:"$/tree"}},"Interior":{drywall:{l:"Drywall",d:0,u:"sqft",du:null,cl:"$/sqft"},floor_hw:{l:"Hardwood",d:0,u:"sqft",du:null,cl:"$/sqft"},floor_tile:{l:"Tile",d:0,u:"sqft",du:null,cl:"$/sqft"},insul:{l:"Insulation",d:0,u:"sqft",du:null,cl:"$/sqft"}},"Specialty":{weld:{l:"Welding",d:0,u:"hr",du:null,cl:"$/hr"},pool:{l:"Pool",d:0,u:"sqft",du:null,cl:"$/sqft"},epoxy:{l:"Epoxy Floor",d:0,u:"sqft",du:null,cl:"$/sqft"},pressure:{l:"Pressure Wash",d:0,u:"sqft",du:null,cl:"$/sqft"}}};
 
 const T={};Object.values(TG).forEach(g=>Object.assign(T,g));
 
@@ -29,15 +30,15 @@ const STATES={
 
   "Virginia":{lic:"Class A (>$120K), B ($10K-$120K), or C (<$10K) contractor license from DPOR",bond:"Class A: no bond req. Class B/C: varies",lien:"Mechanics lien must be filed within 90 days of last work. Preliminary notice required for residential >$1,000 within 30 days of first furnishing.",worker:"Virginia follows IRS 20-factor test for worker classification. ABC test not adopted.",prevail:"No state prevailing wage law. Davis-Bacon applies to federal projects.",osha:"Virginia has a state OSHA plan (VOSH). Separate standards may apply.",ce:"No mandatory CE for general contractors."},
 
-  "Georgia":{lic:"No state general contractor license. Some counties/cities require local licenses. Utility contractors need state license.",bond:"Varies by local jurisdiction",lien:"Mechanics lien filed within 90 days of substantial completion. Preliminary notice: subcontractors must file within 30 days of starting work.",worker:"Georgia follows federal IRS guidelines for worker classification.",prevail:"No state prevailing wage law.",osha:"Federal OSHA applies (no state plan).",ce:"N/A — no state license."},
+  "Georgia":{lic:"No state general contractor license. Some counties/cities require local licenses. Utility contractors need state license.",bond:"Varies by local jurisdiction",lien:"Mechanics lien filed within 90 days of substantial completion. Preliminary notice: subcontractors must file within 30 days of starting work.",worker:"Georgia follows federal IRS guidelines for worker classification.",prevail:"No state prevailing wage law.",osha:"Federal OSHA applies (no state plan).",ce:"N/A â no state license."},
 
   "Minnesota":{lic:"Residential contractor license required. Commercial/industrial: no state license but local permits required.",bond:"Residential contractors: $15,000 bond required",lien:"Mechanics lien must be filed within 120 days of last furnishing. Pre-lien notice required within 45 days.",worker:"Minnesota uses economic reality test. Stricter than federal.",prevail:"Minnesota has state prevailing wage for public projects over $25,000.",osha:"Minnesota has a state OSHA plan (MNOSHA).",ce:"Residential contractors: continuing education required for renewal."},
 
   "Texas":{lic:"No state general contractor license. TDLR licenses specific trades (electrical, plumbing, HVAC).",bond:"Varies by trade and local jurisdiction",lien:"File mechanics lien affidavit within the 15th day of 4th month after work completed. Residential: preliminary notice within 30 days.",worker:"Texas follows IRS guidelines. No state ABC test.",prevail:"No state prevailing wage law.",osha:"Federal OSHA applies.",ce:"Trade-specific CE required for licensed trades (electrical, plumbing, HVAC)."},
 
-  "California":{lic:"CSLB license required for projects >$500. Class A (General Engineering), B (General Building), C (Specialty).",bond:"$25,000 contractor bond required",lien:"Preliminary notice within 20 days. Mechanics lien within 90 days of completion (60 days for owner-occupied). Stop notice available for public works.",worker:"California uses strict ABC test (Dynamex/AB5). Very aggressive classification.",prevail:"State prevailing wage for public works projects. Enforced by DIR.",osha:"Cal/OSHA — state plan with stricter standards than federal.",ce:"No mandatory CE but license renewal every 2 years."},
+  "California":{lic:"CSLB license required for projects >$500. Class A (General Engineering), B (General Building), C (Specialty).",bond:"$25,000 contractor bond required",lien:"Preliminary notice within 20 days. Mechanics lien within 90 days of completion (60 days for owner-occupied). Stop notice available for public works.",worker:"California uses strict ABC test (Dynamex/AB5). Very aggressive classification.",prevail:"State prevailing wage for public works projects. Enforced by DIR.",osha:"Cal/OSHA â state plan with stricter standards than federal.",ce:"No mandatory CE but license renewal every 2 years."},
 
-  "Florida":{lic:"State certified or county registered. CGC (General Contractor), CBC (Building Contractor), or specialty.",bond:"Varies. Financial statement or bond required for certification.",lien:"File notice to owner within 45 days of first furnishing. Claim of lien within 90 days of last work. Must serve contractor within 15 days of recording.",worker:"Florida follows IRS guidelines. Construction industry has specific statutory test under FL §440.02.",prevail:"No state prevailing wage law.",osha:"Federal OSHA applies.",ce:"14 hours CE per 2-year renewal cycle. Includes 1 hr workplace safety, 1 hr business practices."},
+  "Florida":{lic:"State certified or county registered. CGC (General Contractor), CBC (Building Contractor), or specialty.",bond:"Varies. Financial statement or bond required for certification.",lien:"File notice to owner within 45 days of first furnishing. Claim of lien within 90 days of last work. Must serve contractor within 15 days of recording.",worker:"Florida follows IRS guidelines. Construction industry has specific statutory test under FL Â§440.02.",prevail:"No state prevailing wage law.",osha:"Federal OSHA applies.",ce:"14 hours CE per 2-year renewal cycle. Includes 1 hr workplace safety, 1 hr business practices."},
 
   "New York":{lic:"No state general contractor license. NYC requires DOB license. Other municipalities vary.",bond:"Varies by municipality",lien:"File mechanics lien within 8 months of last work (4 months for residential in NYC). Must serve within 30 days of filing.",worker:"New York uses common law and ABC test for unemployment/workers comp.",prevail:"State prevailing wage for public works. Enforced by DOL.",osha:"Federal OSHA applies (no state plan). NYC has additional requirements.",ce:"NYC license holders: continuing education required."},
 
@@ -49,9 +50,32 @@ const STATES={
 
   "Ohio":{lic:"No state general contractor license. Specialty trades (electrical, plumbing, HVAC) licensed by state.",bond:"Varies by trade",lien:"File affidavit within 60 days of last work (residential) or 75 days (commercial). Preliminary notice required for subcontractors within 21 days.",worker:"Follows IRS guidelines.",prevail:"State prevailing wage for public works.",osha:"Federal OSHA applies.",ce:"Trade-specific CE for licensed trades."},
 
-  "Illinois":{lic:"No state general contractor license. Roofing contractors must register. Chicago requires city license.",bond:"Varies",lien:"File mechanics lien within 4 months of last work. Subcontractors: 90-day notice to owner required.",worker:"Illinois uses ABC test (Employee Classification Act). Very strict.",prevail:"State prevailing wage law — Illinois Prevailing Wage Act.",osha:"Federal OSHA applies.",ce:"N/A for general contractors."},
+  "Illinois":{lic:"No state general contractor license. Roofing contractors must register. Chicago requires city license.",bond:"Varies",lien:"File mechanics lien within 4 months of last work. Subcontractors: 90-day notice to owner required.",worker:"Illinois uses ABC test (Employee Classification Act). Very strict.",prevail:"State prevailing wage law â Illinois Prevailing Wage Act.",osha:"Federal OSHA applies.",ce:"N/A for general contractors."},
 
 };
+
+
+function SignalDebugPanel() {
+  const allSigs = useAllSignals();
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{position:"fixed",bottom:12,right:12,zIndex:9999}}>
+      <button onClick={()=>setOpen(!open)} style={{background:"#1a1a2e",color:"#f5a623",border:"1px solid #f5a623",borderRadius:6,padding:"4px 10px",fontSize:11,cursor:"pointer"}}>
+        📡 {allSigs.length} signals
+      </button>
+      {open && (
+        <div style={{background:"#1a1a2e",border:"1px solid rgba(245,166,35,0.3)",borderRadius:8,padding:8,marginTop:4,maxHeight:300,overflow:"auto",width:320}}>
+          {allSigs.map((s,i)=>(
+            <div key={i} style={{fontSize:10,color:"rgba(255,255,255,0.7)",padding:"2px 0",borderBottom:"1px solid rgba(255,255,255,0.05)"}}>
+              <span style={{color:"#f5a623"}}>{s.channel}</span> ← {s.publishedBy} · {new Date(s.publishedAt).toLocaleTimeString()}
+            </div>
+          ))}
+          {allSigs.length===0 && <div style={{fontSize:10,color:"rgba(255,255,255,0.3)"}}>No signals yet</div>}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function App(){
 
@@ -89,7 +113,7 @@ export default function App(){
 
   const [jI,setJI]=useState("");
 
-  const [jL,setJL]=useState([{r:"j",t:`The Worden Standard v4.0 — ${Object.keys(T).length} trades · 51 states · 9 stations online.\nAutonomy: MANUAL.\n\nReady for commands.`}]);
+  const [jL,setJL]=useState([{r:"j",t:`The Worden Standard v4.0 â ${Object.keys(T).length} trades Â· 51 states Â· 9 stations online.\nAutonomy: MANUAL.\n\nReady for commands.`}]);
 
   const [jW,setJW]=useState(false);
 
@@ -164,7 +188,7 @@ export default function App(){
 
   };
 
-  const wxIcon=code=>{if(!code&&code!==0)return"—";if(code<=1)return"☀";if(code<=3)return"⛅";if(code<=48)return"🌫";if(code<=67)return"🌧";if(code<=77)return"❄";return"⛈"};
+  const wxIcon=code=>{if(!code&&code!==0)return"â";if(code<=1)return"â";if(code<=3)return"â";if(code<=48)return"ð«";if(code<=67)return"ð§";if(code<=77)return"â";return"â"};
 
   const dayName=d=>{const dt=new Date(d+"T12:00:00");return dt.toLocaleDateString("en",{weekday:"short"})};
 
@@ -176,7 +200,7 @@ export default function App(){
 
   // Jarvis
 
-  const sendJ=async()=>{const m=jI.trim();if(!m||jW)return;setJI("");setJL(p=>[...p,{r:"u",t:m}]);setJW(true);try{const r=await fetch("/api/jarvis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:`You are Jarvis — AI engine in The Worden Standard. ${Object.keys(T).length} construction trades, 51 US states. Paving: T=(sqft/9×depth×density)/24000. Res 145, Com 148. 35% margin floor. Binder $627.50. Machine health $0.08/ton. Full 51-state compliance: licensing, lien law, worker classification, prevailing wage, OSHA. Jobs: ${jobs.length}. Crew: ${crew.length}. Equipment: ${eqp.length}. Autonomy: ${auto.toUpperCase()}. Be concise. Mission control.`,messages:[{role:"user",content:m}]})});const d=await r.json();setJL(p=>[...p,{r:"j",t:d.content?.map(b=>b.text||"").filter(Boolean).join("\n")||"Error."}])}catch(e){setJL(p=>[...p,{r:"j",t:`Error: ${e.message}`}])}setJW(false)};
+  const sendJ=async()=>{const m=jI.trim();if(!m||jW)return;setJI("");setJL(p=>[...p,{r:"u",t:m}]);setJW(true);try{const r=await fetch("/api/jarvis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:`You are Jarvis â AI engine in The Worden Standard. ${Object.keys(T).length} construction trades, 51 US states. Paving: T=(sqft/9ÃdepthÃdensity)/24000. Res 145, Com 148. 35% margin floor. Binder $627.50. Machine health $0.08/ton. Full 51-state compliance: licensing, lien law, worker classification, prevailing wage, OSHA. Jobs: ${jobs.length}. Crew: ${crew.length}. Equipment: ${eqp.length}. Autonomy: ${auto.toUpperCase()}. Be concise. Mission control.`,messages:[{role:"user",content:m}]})});const d=await r.json();setJL(p=>[...p,{r:"j",t:d.content?.map(b=>b.text||"").filter(Boolean).join("\n")||"Error."}])}catch(e){setJL(p=>[...p,{r:"j",t:`Error: ${e.message}`}])}setJW(false)};
 
   const cmdX=q=>{setCmd(false);const c=q.replace("/","").toLowerCase();const map={home:"home",jarvis:"jarvis",estimate:"estimate",jobs:"jobs",crew:"crew",equipment:"equipment",weather:"weather",banking:"banking",legal:"legal",ironmap:"ironmap",precon:"precon",investor:"investor",forecast:"forecast",dispatch:"dispatch",reality:"reality"};if(map[c]){setV(map[c]);return}setJI(q);setV("jarvis");setTimeout(sendJ,100)};
 
@@ -200,23 +224,23 @@ export default function App(){
 
   const nav=[
 
-    {id:"home",icon:"◉",l:"Home"},{id:"jarvis",icon:"⚡",l:"Jarvis"},{id:"estimate",icon:"◇",l:"Estimate"},
+    {id:"home",icon:"â",l:"Home"},{id:"jarvis",icon:"â¡",l:"Jarvis"},{id:"estimate",icon:"â",l:"Estimate"},
 
-    {id:"jobs",icon:"☰",l:"Jobs",b:aJ.length||null},{id:"crew",icon:"◎",l:"Crew",b:crew.length||null},
+    {id:"jobs",icon:"â°",l:"Jobs",b:aJ.length||null},{id:"crew",icon:"â",l:"Crew",b:crew.length||null},
 
-    {id:"equipment",icon:"▣",l:"Equipment",b:eqp.length||null},{id:"weather",icon:"☁",l:"Weather"},
+    {id:"equipment",icon:"â£",l:"Equipment",b:eqp.length||null},{id:"weather",icon:"â",l:"Weather"},
 
-    {id:"banking",icon:"$",l:"Banking"},{id:"legal",icon:"§",l:"Legal"},
+    {id:"banking",icon:"$",l:"Banking"},{id:"legal",icon:"Â§",l:"Legal"},
 
-    {id:"ironmap",icon:"🗺",l:"IronGrid"},{id:"precon",icon:"📐",l:"PreCon"},
+    {id:"ironmap",icon:"ðº",l:"IronGrid"},{id:"precon",icon:"ð",l:"PreCon"},
 
-    {id:"investor",icon:"📈",l:"Investor"},{id:"forecast",icon:"🔮",l:"Forecast"},
+    {id:"investor",icon:"ð",l:"Investor"},{id:"forecast",icon:"ð®",l:"Forecast"},
 
-    {id:"dispatch",icon:"🚛",l:"Dispatch"},{id:"reality",icon:"⚖",l:"Reality"},
+    {id:"dispatch",icon:"ð",l:"Dispatch"},{id:"reality",icon:"â",l:"Reality"},
 
   ];
 
-  const pending=[{icon:"→",l:"Routing"},{icon:"°",l:"Thermal"},{icon:"♡",l:"Wearables"},{icon:"◈",l:"Marketing"}];
+  const pending=[{icon:"â",l:"Routing"},{icon:"Â°",l:"Thermal"},{icon:"â¡",l:"Wearables"},{icon:"â",l:"Marketing"}];
 
   const viewTitle={home:"Home",jarvis:"Jarvis",estimate:"New Estimate",jobs:"Jobs",crew:"Crew",equipment:"Equipment",weather:"Weather",banking:"Banking",legal:"Legal / Compliance",ironmap:"IronGrid Map",precon:"Pre-Con Omni",investor:"Investor ROI",forecast:"Forecast Station",dispatch:"Dispatch Weather",reality:"Reality Engine"};
 
@@ -240,7 +264,7 @@ export default function App(){
 
         <button onClick={()=>setCmd(true)} className="wN" style={{display:"flex",alignItems:"center",gap:6,padding:"6px 10px",borderRadius:5,border:"1px solid rgba(255,255,255,0.04)",background:"transparent",color:"rgba(255,255,255,0.18)",fontFamily:"inherit",fontSize:14,cursor:"pointer",marginBottom:8,textAlign:"left",width:"100%"}}>
 
-          <span style={{flex:1}}>Search...</span><span style={{fontSize:11,background:"rgba(255,255,255,0.04)",padding:"1px 4px",borderRadius:2}}>⌘K</span>
+          <span style={{flex:1}}>Search...</span><span style={{fontSize:11,background:"rgba(255,255,255,0.04)",padding:"1px 4px",borderRadius:2}}>âK</span>
 
         </button>
 
@@ -306,7 +330,7 @@ export default function App(){
 
               <div style={{fontFamily:"'Instrument Serif',Georgia,serif",fontSize:26,color:"#e0e2e8",fontWeight:400}}>Good {now.getHours()<12?"morning":now.getHours()<17?"afternoon":"evening"}</div>
 
-              <div style={{fontSize:15,color:"rgba(255,255,255,0.2)",marginTop:4}}>{aJ.length} active · {crew.length} crew · {eqp.length} equipment · Pipeline {f$(pipeline)}</div>
+              <div style={{fontSize:15,color:"rgba(255,255,255,0.2)",marginTop:4}}>{aJ.length} active Â· {crew.length} crew Â· {eqp.length} equipment Â· Pipeline {f$(pipeline)}</div>
 
             </div>
 
@@ -334,7 +358,7 @@ export default function App(){
 
               <span style={{fontSize:20}}>{wxIcon(wx.current?.weather_code)}</span>
 
-              <div><div style={{fontSize:17,fontWeight:600}}>{Math.round(wx.current?.temperature_2m||0)}°F</div><div style={{fontSize:12,color:"rgba(255,255,255,0.2)"}}>Wind {Math.round(wx.current?.wind_speed_10m||0)} mph</div></div>
+              <div><div style={{fontSize:17,fontWeight:600}}>{Math.round(wx.current?.temperature_2m||0)}Â°F</div><div style={{fontSize:12,color:"rgba(255,255,255,0.2)"}}>Wind {Math.round(wx.current?.wind_speed_10m||0)} mph</div></div>
 
               <div style={{marginLeft:"auto",display:"flex",gap:6}}>
 
@@ -364,7 +388,7 @@ export default function App(){
 
                 <span style={{width:5,height:5,borderRadius:"50%",background:j.status==="Paid"?"#22c55e":j.status==="In Progress"?"#f5a623":"rgba(255,255,255,0.08)",flexShrink:0}}/>
 
-                <span style={{flex:1,fontSize:15,color:"#c9cdd8",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{j.trade}{j.city?` · ${j.city}`:""}</span>
+                <span style={{flex:1,fontSize:15,color:"#c9cdd8",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{j.trade}{j.city?` Â· ${j.city}`:""}</span>
 
                 <span style={{fontSize:15,color:"rgba(255,255,255,0.25)",fontVariantNumeric:"tabular-nums"}}>{f$(j.bid)}</span>
 
@@ -384,7 +408,7 @@ export default function App(){
 
               {jL.map((m,i)=>(<div key={i} style={{display:"flex",gap:8,marginBottom:12,justifyContent:m.r==="j"?"flex-start":"flex-end"}}>
 
-                {m.r==="j"&&<div style={{width:20,height:20,borderRadius:4,background:"rgba(245,166,35,0.06)",border:"1px solid rgba(245,166,35,0.1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,flexShrink:0,marginTop:2}}>⚡</div>}
+                {m.r==="j"&&<div style={{width:20,height:20,borderRadius:4,background:"rgba(245,166,35,0.06)",border:"1px solid rgba(245,166,35,0.1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,flexShrink:0,marginTop:2}}>â¡</div>}
 
                 <div style={{maxWidth:"84%",background:m.r==="j"?"rgba(255,255,255,0.02)":"rgba(245,166,35,0.03)",border:`1px solid ${m.r==="j"?"rgba(255,255,255,0.03)":"rgba(245,166,35,0.06)"}`,borderRadius:7,padding:"8px 12px",fontSize:16,lineHeight:1.75,whiteSpace:"pre-wrap"}}>{m.t}</div>
 
@@ -436,7 +460,7 @@ export default function App(){
 
             {est&&(<div style={{marginTop:20,paddingTop:20,borderTop:"1px solid rgba(255,255,255,0.03)"}}>
 
-              {est.em&&<div style={{padding:"7px 10px",borderRadius:5,background:"rgba(239,68,68,0.05)",border:"1px solid rgba(239,68,68,0.08)",fontSize:14,color:"#ef4444",marginBottom:12}}>⚠ Exceeds 20K — owner review</div>}
+              {est.em&&<div style={{padding:"7px 10px",borderRadius:5,background:"rgba(239,68,68,0.05)",border:"1px solid rgba(239,68,68,0.08)",fontSize:14,color:"#ef4444",marginBottom:12}}>â  Exceeds 20K â owner review</div>}
 
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:1,background:"rgba(255,255,255,0.02)",borderRadius:7,overflow:"hidden",marginBottom:14}}>
 
@@ -446,7 +470,7 @@ export default function App(){
 
                 <div style={{padding:14,background:"#08090e"}}><div style={{fontSize:12,color:"rgba(255,255,255,0.15)",marginBottom:3}}>Binder</div><div style={{fontSize:17,fontWeight:700,color:"#c9cdd8",fontVariantNumeric:"tabular-nums"}}>{f$(B)}</div></div>
 
-                <div style={{padding:14,background:"#08090e"}}><div style={{fontSize:12,color:"rgba(255,255,255,0.15)",marginBottom:3}}>Final Bid · 35%</div><div style={{fontSize:20,fontWeight:700,color:"#f5a623",fontVariantNumeric:"tabular-nums"}}>{f$(est.bid)}</div></div>
+                <div style={{padding:14,background:"#08090e"}}><div style={{fontSize:12,color:"rgba(255,255,255,0.15)",marginBottom:3}}>Final Bid Â· 35%</div><div style={{fontSize:20,fontWeight:700,color:"#f5a623",fontVariantNumeric:"tabular-nums"}}>{f$(est.bid)}</div></div>
 
               </div>
 
@@ -454,7 +478,7 @@ export default function App(){
 
                 <button onClick={saveJob} style={{flex:1,padding:8,borderRadius:5,border:"1px solid rgba(34,197,94,0.1)",background:"rgba(34,197,94,0.03)",color:"#22c55e",fontFamily:"inherit",fontSize:14,fontWeight:600,cursor:"pointer"}}>Save as Job</button>
 
-                <button onClick={()=>{navigator.clipboard.writeText(JSON.stringify({id:est.pid,trade:est.trade,qty:est.q,bid:+est.bid.toFixed(2),margin:"35%",city:est.city},null,2));setCpd(true);setTimeout(()=>setCpd(false),1500)}} style={{flex:1,padding:8,borderRadius:5,border:"1px solid rgba(255,255,255,0.04)",background:"rgba(255,255,255,0.01)",color:"rgba(255,255,255,0.3)",fontFamily:"inherit",fontSize:14,fontWeight:600,cursor:"pointer"}}>{cpd?"Copied ✓":"Copy JSON"}</button>
+                <button onClick={()=>{navigator.clipboard.writeText(JSON.stringify({id:est.pid,trade:est.trade,qty:est.q,bid:+est.bid.toFixed(2),margin:"35%",city:est.city},null,2));setCpd(true);setTimeout(()=>setCpd(false),1500)}} style={{flex:1,padding:8,borderRadius:5,border:"1px solid rgba(255,255,255,0.04)",background:"rgba(255,255,255,0.01)",color:"rgba(255,255,255,0.3)",fontFamily:"inherit",fontSize:14,fontWeight:600,cursor:"pointer"}}>{cpd?"Copied â":"Copy JSON"}</button>
 
               </div>
 
@@ -468,7 +492,7 @@ export default function App(){
 
             <div style={{display:"flex",justifyContent:"space-between",marginBottom:14}}>
 
-              <span style={{fontSize:14,color:"rgba(255,255,255,0.2)"}}>{aJ.length} active · Pipeline {f$(pipeline)}</span>
+              <span style={{fontSize:14,color:"rgba(255,255,255,0.2)"}}>{aJ.length} active Â· Pipeline {f$(pipeline)}</span>
 
               <button onClick={()=>setV("estimate")} style={{fontFamily:"inherit",fontSize:14,padding:"5px 12px",borderRadius:5,border:"1px solid rgba(255,255,255,0.05)",background:"transparent",color:"rgba(255,255,255,0.35)",cursor:"pointer"}}>+ Estimate</button>
 
@@ -480,7 +504,7 @@ export default function App(){
 
               <span style={{width:5,height:5,borderRadius:"50%",flexShrink:0,background:j.status==="Paid"?"#22c55e":j.status==="In Progress"?"#f5a623":j.status==="Complete"?"#3b82f6":"rgba(255,255,255,0.06)"}}/>
 
-              <div style={{flex:1,minWidth:0}}><div style={{fontSize:15}}>{j.trade}{j.city?` · ${j.city}`:""}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.08)",marginTop:1}}>{j.id}</div></div>
+              <div style={{flex:1,minWidth:0}}><div style={{fontSize:15}}>{j.trade}{j.city?` Â· ${j.city}`:""}</div><div style={{fontSize:12,color:"rgba(255,255,255,0.08)",marginTop:1}}>{j.id}</div></div>
 
               <span style={{fontSize:15,color:"rgba(255,255,255,0.3)",fontVariantNumeric:"tabular-nums",minWidth:80,textAlign:"right"}}>{f$(j.bid)}</span>
 
@@ -518,7 +542,7 @@ export default function App(){
 
               </select>
 
-              <button onClick={()=>setCrew(p=>p.filter((_,x)=>x!==i))} style={{background:"none",border:"none",color:"rgba(255,255,255,0.08)",cursor:"pointer",fontSize:17}}>×</button>
+              <button onClick={()=>setCrew(p=>p.filter((_,x)=>x!==i))} style={{background:"none",border:"none",color:"rgba(255,255,255,0.08)",cursor:"pointer",fontSize:17}}>Ã</button>
 
             </div>))}
 
@@ -548,7 +572,7 @@ export default function App(){
 
               </select>
 
-              <button onClick={()=>setEqp(p=>p.filter((_,x)=>x!==i))} style={{background:"none",border:"none",color:"rgba(255,255,255,0.08)",cursor:"pointer",fontSize:17}}>×</button>
+              <button onClick={()=>setEqp(p=>p.filter((_,x)=>x!==i))} style={{background:"none",border:"none",color:"rgba(255,255,255,0.08)",cursor:"pointer",fontSize:17}}>Ã</button>
 
             </div>))}
 
@@ -570,9 +594,9 @@ export default function App(){
 
                   <div>
 
-                    <div style={{fontSize:32,fontWeight:700,color:"#e0e2e8",fontVariantNumeric:"tabular-nums"}}>{Math.round(wx.current?.temperature_2m||0)}°F</div>
+                    <div style={{fontSize:32,fontWeight:700,color:"#e0e2e8",fontVariantNumeric:"tabular-nums"}}>{Math.round(wx.current?.temperature_2m||0)}Â°F</div>
 
-                    <div style={{fontSize:14,color:"rgba(255,255,255,0.2)"}}>Wind {Math.round(wx.current?.wind_speed_10m||0)} mph · Humidity {Math.round(wx.current?.relative_humidity_2m||0)}%</div>
+                    <div style={{fontSize:14,color:"rgba(255,255,255,0.2)"}}>Wind {Math.round(wx.current?.wind_speed_10m||0)} mph Â· Humidity {Math.round(wx.current?.relative_humidity_2m||0)}%</div>
 
                   </div>
 
@@ -598,11 +622,11 @@ export default function App(){
 
                       <span style={{fontSize:14}}>{wxIcon(wx.daily.weathercode?.[i])}</span>
 
-                      <span style={{fontSize:15,fontVariantNumeric:"tabular-nums",minWidth:60}}>{Math.round(wx.daily.temperature_2m_min[i])}° / {Math.round(wx.daily.temperature_2m_max[i])}°</span>
+                      <span style={{fontSize:15,fontVariantNumeric:"tabular-nums",minWidth:60}}>{Math.round(wx.daily.temperature_2m_min[i])}Â° / {Math.round(wx.daily.temperature_2m_max[i])}Â°</span>
 
-                      <span style={{fontSize:13,color:"rgba(255,255,255,0.15)",minWidth:50}}>💧 {wx.daily.precipitation_probability_max[i]}%</span>
+                      <span style={{fontSize:13,color:"rgba(255,255,255,0.15)",minWidth:50}}>ð§ {wx.daily.precipitation_probability_max[i]}%</span>
 
-                      <span style={{fontSize:13,color:"rgba(255,255,255,0.15)",minWidth:50}}>💨 {Math.round(wx.daily.wind_speed_10m_max[i])} mph</span>
+                      <span style={{fontSize:13,color:"rgba(255,255,255,0.15)",minWidth:50}}>ð¨ {Math.round(wx.daily.wind_speed_10m_max[i])} mph</span>
 
                       <span style={{marginLeft:"auto",fontSize:13,fontWeight:700,color:g.c,background:`${g.c}08`,border:`1px solid ${g.c}15`,padding:"2px 8px",borderRadius:3}}>{g.s}</span>
 
@@ -692,7 +716,7 @@ export default function App(){
 
               </select>
 
-              <div style={{fontSize:12,color:"rgba(255,255,255,0.08)",marginTop:4}}>{Object.keys(STATES).length} states with detailed data · Ask Jarvis for any state not listed</div>
+              <div style={{fontSize:12,color:"rgba(255,255,255,0.08)",marginTop:4}}>{Object.keys(STATES).length} states with detailed data Â· Ask Jarvis for any state not listed</div>
 
             </div>
 
@@ -702,19 +726,19 @@ export default function App(){
 
                 {[
 
-                  {l:"Contractor Licensing",v:STATES[legalSt].lic,icon:"📋"},
+                  {l:"Contractor Licensing",v:STATES[legalSt].lic,icon:"ð"},
 
-                  {l:"Bond Requirements",v:STATES[legalSt].bond,icon:"🔒"},
+                  {l:"Bond Requirements",v:STATES[legalSt].bond,icon:"ð"},
 
-                  {l:"Mechanics Lien Law",v:STATES[legalSt].lien,icon:"⚖️"},
+                  {l:"Mechanics Lien Law",v:STATES[legalSt].lien,icon:"âï¸"},
 
-                  {l:"Worker Classification",v:STATES[legalSt].worker,icon:"👷"},
+                  {l:"Worker Classification",v:STATES[legalSt].worker,icon:"ð·"},
 
-                  {l:"Prevailing Wage",v:STATES[legalSt].prevail,icon:"💰"},
+                  {l:"Prevailing Wage",v:STATES[legalSt].prevail,icon:"ð°"},
 
-                  {l:"OSHA",v:STATES[legalSt].osha,icon:"🦺"},
+                  {l:"OSHA",v:STATES[legalSt].osha,icon:"ð¦º"},
 
-                  {l:"Continuing Education",v:STATES[legalSt].ce,icon:"🎓"},
+                  {l:"Continuing Education",v:STATES[legalSt].ce,icon:"ð"},
 
                 ].map((r,i)=>(
 
@@ -740,7 +764,7 @@ export default function App(){
 
             <div style={{marginTop:16,padding:"10px 12px",borderRadius:6,border:"1px solid rgba(255,255,255,0.03)",fontSize:13,color:"rgba(255,255,255,0.12)",lineHeight:1.7}}>
 
-              ⚖️ Educational information based on public law. Consult a licensed attorney for legal advice specific to your situation. Ask Jarvis for detailed questions about any state.
+              âï¸ Educational information based on public law. Consult a licensed attorney for legal advice specific to your situation. Ask Jarvis for detailed questions about any state.
 
             </div>
 
@@ -752,12 +776,13 @@ export default function App(){
 
           {v==="investor"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Investor ROI...</div>}><InvestorROINode/></Suspense>)}
 
-          {v==="forecast"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Forecast Station...</div>}><ForecastStation/></Suspense>)}
+          {v==="forecast"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Forecast Station...</div>}><ForecastStation defaultGeo="51041" defaultHorizon={90} defaultModel="wbp_v1" apiBase="/api"/></Suspense>)}
 
           {v==="dispatch"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Dispatch Weather...</div>}><DispatchWeatherStation/></Suspense>)}
 
           {v==="reality"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Reality Engine...</div>}><RealityEngineNode/></Suspense>)}
 
+      {import.meta.env.DEV && <SignalDebugPanel/>}
         </div>
 
       </div>
