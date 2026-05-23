@@ -6,6 +6,7 @@ const InvestorROINode = lazy(() => import("./components/InvestorROINode"));
 const ForecastStation = lazy(() => import("./components/ForecastStation"));
 const DispatchWeatherStation = lazy(() => import("./components/DispatchWeatherStation"));
 const RealityEngineNode = lazy(() => import("./components/RealityEngineNode"));
+const SovereignAssetAnalysis = lazy(() => import("./components/SovereignAssetAnalysis"));
 import { useAllSignals } from "./lib/signalGraph";
 
 /* THE WORDEN STANDARD v4.0 â 9 STATIONS â ALL FUNCTIONAL */
@@ -237,6 +238,7 @@ export default function App(){
     {id:"investor",icon:"ð",l:"Investor"},{id:"forecast",icon:"ð®",l:"Forecast"},
 
     {id:"dispatch",icon:"ð",l:"Dispatch"},{id:"reality",icon:"â",l:"Reality"},
+    {id:"sovereign-asset",icon:"🏛️",l:"Sovereign Asset"},
 
   ];
 
@@ -781,6 +783,7 @@ export default function App(){
           {v==="dispatch"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Dispatch Weather...</div>}><DispatchWeatherStation/></Suspense>)}
 
           {v==="reality"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Reality Engine...</div>}><RealityEngineNode/></Suspense>)}
+          {v==="sovereign-asset"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Sovereign Asset...</div>}><SovereignAssetAnalysis/></Suspense>)}
 
       {import.meta.env.DEV && <SignalDebugPanel/>}
         </div>
