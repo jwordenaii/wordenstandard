@@ -10,6 +10,7 @@ const SovereignAssetAnalysis = lazy(() => import("./components/SovereignAssetAna
 const WSDesignSystemDemo = lazy(() => import("./components/WSDesignSystemDemo"));
 const TwsBlueprintForm = lazy(() => import("./components/tws/TwsBlueprintForm"));
 const TerritoryScannerStation = lazy(() => import("./components/TerritoryScannerStation"));
+const CommandMapStation = lazy(() => import("./components/CommandMapStation"));
 import { useAllSignals } from "./lib/signalGraph";
 
 /* THE WORDEN STANDARD v4.0 â 9 STATIONS â ALL FUNCTIONAL */
@@ -245,6 +246,7 @@ export default function App(){
     {id:"ws-design",icon:"🎨",l:"Design System"},
     {id:"tws",icon:"📋",l:"TWS Forms"},
     {id:"territory-scanner",icon:"🗺️",l:"Territory"},
+    {id:"command-map",icon:"🗺️",l:"Command Map"},
 
   ];
 
@@ -793,6 +795,7 @@ export default function App(){
           {v==="ws-design"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Design System...</div>}><WSDesignSystemDemo/></Suspense>)}
           {v==="tws"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading TWS Forms...</div>}><TwsBlueprintForm/></Suspense>)}
           {v==="territory-scanner"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Territory Scanner...</div>}><TerritoryScannerStation/></Suspense>)}
+          {v==="command-map"&&(<Suspense fallback={<div style={{color:"rgba(255,255,255,0.12)",padding:40}}>Loading Command Map...</div>}><CommandMapStation/></Suspense>)}
 
       {import.meta.env.DEV && <SignalDebugPanel/>}
         </div>
