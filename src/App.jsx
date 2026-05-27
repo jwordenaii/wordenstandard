@@ -176,11 +176,17 @@ const AdminPinGate = () => {
 
 // Gate only back-office pages behind auth. Public pages render without any auth check.
 const RequireAuth = ({ children }) => {
-  const { authRequired, isAuthenticated, isLoadingAuth, authError } = useAuth();
+  const { authRequired, isAuthenticated, isLoadingAuth, authError, authChecked, checkUserAuth } = useAuth();
+
+  useEffect(() => {
+    if (!authChecked && !isLoadingAuth) {
+      checkUserAuth();
+    }
+  }, [authChecked, checkUserAuth, isLoadingAuth]);
+
+  if (isLoadingAuth || !authChecked) return <LoadingSpinner />;
 
   if (!authRequired) return children;
-
-  if (isLoadingAuth) return <LoadingSpinner />;
 
   if (authError?.type === 'user_not_registered') {
     return <UserNotRegisteredError />;
