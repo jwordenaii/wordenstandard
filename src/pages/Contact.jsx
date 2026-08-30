@@ -166,9 +166,8 @@ export default function Contact() {
                 },
                 {
                   icon: '📍',
-                  label: 'Address',
-                  value: '1601 Ware Bottom Spring Rd Suite 214, Chester VA 23836',
-                  href: 'https://www.google.com/maps/search/1601+Ware+Bottom+Springs+Rd+Chester+VA+23836',
+                  label: 'Service Area',
+                  value: 'Serving Richmond & Central Virginia — on-site estimates at your property',
                 },
                 { icon: '🕐', label: 'Hours', value: 'Monday–Friday, 7am–5pm' },
               ].map(({ icon, label, value, href }) => (

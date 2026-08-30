@@ -19,10 +19,7 @@ function cityLocalBusinessSchema(area) {
     url: `${SITE_URL}/service-areas/${area.slug}`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '1601 Ware Bottom Spring Rd Suite 214',
-      addressLocality: 'Chester',
       addressRegion: 'VA',
-      postalCode: '23836',
       addressCountry: 'US',
     },
     areaServed: {

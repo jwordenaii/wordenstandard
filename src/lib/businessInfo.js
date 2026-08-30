@@ -1,7 +1,7 @@
 /**
  * businessInfo.js — Single canonical source of truth for J. Worden & Sons NAP
  * SpaceX/Linear Foundation — ONE FILE. ONE TRUTH. No drift tolerated.
- * Verified address: 1601 Ware Bottom Spring Rd (NO trailing S)
+ * Service-area business: no public street address (owner directive 2026-08-30).
  * Last verified: 2026-05-10
  */
 
@@ -40,15 +40,17 @@ export const SOCIAL_PROFILES = {
 }
 
 // VERIFIED: "Ware Bottom Spring Rd" — NO trailing S
+// SERVICE-AREA BUSINESS — no public street address (owner directive 2026-08-30).
+// The old Chester office existed only for the KFC-program years; the current
+// base is private and must never be published.
 export const ADDRESS = {
-  streetAddress:   '1601 Ware Bottom Spring Rd, Suite 214',
-  addressLocality: 'Chester',
   addressRegion:   'VA',
-  postalCode:      '23836',
   addressCountry:  'US',
 }
 
-export const ADDRESS_DISPLAY = `${ADDRESS.streetAddress}, ${ADDRESS.addressLocality}, ${ADDRESS.addressRegion} ${ADDRESS.postalCode}`
+export const SERVICE_AREA_LINE = 'Serving Richmond & Central Virginia'
+
+export const ADDRESS_DISPLAY = SERVICE_AREA_LINE
 
 export const GEO = { latitude: 37.3529, longitude: -77.4326 }
 

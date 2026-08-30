@@ -2485,7 +2485,7 @@ function TempInAppOpsFallbackPanel() {
             name: 'Sample Lead',
             phone: '+1-804-555-0101',
             email: 'sample@example.com',
-            address: '1601 Ware Bottom Spring Rd, Chester, VA',
+            address: 'Central Virginia (service-area business — no public address)',
             sqft: '1200',
             urgency: 'this week',
             surface_type: 'parking_lot',
