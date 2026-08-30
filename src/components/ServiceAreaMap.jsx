@@ -127,7 +127,7 @@ export default function ServiceAreaMap() {
                       Chester, VA
                     </p>
                     <p style={{ fontSize: 12, color: '#4a4a4a', marginBottom: 8 }}>
-                      1601 Ware Bottom Spring Rd, Suite 214
+                      Serving Richmond & Central Virginia
                     </p>
                     <a href="tel:+18044461296" style={{ fontSize: 12, fontWeight: 700, color: '#0a0a0a', textDecoration: 'underline' }}>
                       (804) 446-1296

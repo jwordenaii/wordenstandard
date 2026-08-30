@@ -1,7 +1,7 @@
 /**
  * businessInfo.js — Single canonical source of truth for J. Worden & Sons NAP
  * SpaceX/Linear Foundation — ONE FILE. ONE TRUTH. No drift tolerated.
- * Verified address: 1601 Ware Bottom Spring Rd (NO trailing S)
+ * Service-area business: no public street address (owner directive 2026-08-30).
  * Last verified: 2026-05-10
  */
 
@@ -40,15 +40,17 @@ export const SOCIAL_PROFILES = {
 }
 
 // VERIFIED: "Ware Bottom Spring Rd" — NO trailing S
+// SERVICE-AREA BUSINESS — no public street address (owner directive 2026-08-30).
+// The old Chester office existed only for the KFC-program years; the current
+// base is private and must never be published.
 export const ADDRESS = {
-  streetAddress:   '1601 Ware Bottom Spring Rd, Suite 214',
-  addressLocality: 'Chester',
   addressRegion:   'VA',
-  postalCode:      '23836',
   addressCountry:  'US',
 }
 
-export const ADDRESS_DISPLAY = `${ADDRESS.streetAddress}, ${ADDRESS.addressLocality}, ${ADDRESS.addressRegion} ${ADDRESS.postalCode}`
+export const SERVICE_AREA_LINE = 'Serving Richmond & Central Virginia'
+
+export const ADDRESS_DISPLAY = SERVICE_AREA_LINE
 
 export const GEO = { latitude: 37.3529, longitude: -77.4326 }
 
@@ -134,7 +136,7 @@ export const SERVICE_AREAS = [
 ]
 
 export const FOUNDER = {
-  name:            'Gene W. George',
+  name:            'Gene George',
   brandName:       'Mr. Worden',
   jobTitle:        'Owner-Operator & 4th-Generation Master Paver',
   description:     'Started in the trade as a teenager working alongside family, carrying on a paving legacy established in 1984. Has personally managed residential, commercial, QSR (100+ KFC locations across Georgia and the Southeast), REIT, and municipal paving projects across more than a dozen states. Virginia Class A Contractor. Pavement Magazine Top 75. Best of Houzz 4x.',

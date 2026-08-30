@@ -57,15 +57,12 @@ export const EMAIL = 'j.wordenandsonspaving@gmail.com';
 // LOCATION (verified 2026-05-10 — "Ware Bottom Spring Rd", no trailing S)
 // ──────────────────────────────────────────────────────────────────────────────
 export const ADDRESS = {
-  streetAddress: '1601 Ware Bottom Spring Rd, Suite 214',
-  addressLocality: 'Chester',
   addressRegion: 'VA',
-  postalCode: '23836',
   addressCountry: 'US',
 };
 
-export const ADDRESS_DISPLAY =
-  `${ADDRESS.streetAddress}, ${ADDRESS.addressLocality}, ${ADDRESS.addressRegion} ${ADDRESS.postalCode}`;
+export const SERVICE_AREA_LINE = 'Serving Richmond & Central Virginia';
+export const ADDRESS_DISPLAY = SERVICE_AREA_LINE;
 
 export const GEO = { latitude: 37.3529, longitude: -77.4326 };
 

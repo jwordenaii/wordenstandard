@@ -5,7 +5,17 @@
 
 [build.environment]
   NODE_VERSION        = "20"
-  VITE_SITE_URL       = "https://www.jwordenasphaltpaving.com"
+  # VITE_SITE_URL is baked into the client at build time and becomes every
+  # canonical, og:url and sitemap entry this site emits. It pointed at
+  # www.jwordenasphaltpaving.com, which does not serve this company — it serves
+  # a Sedo parking page.
+  #
+  # The live site is on Vercel and canonicals correctly to thewordenstandard.com,
+  # so this file is not what is currently deployed. That is exactly what makes it
+  # dangerous: the day anyone builds this repo on Netlify, every canonical on the
+  # site would point at a domain parker, and the site would hand its entire index
+  # to it without a single visible symptom.
+  VITE_SITE_URL       = "https://thewordenstandard.com"
   PUPPETEER_CACHE_DIR = "/opt/buildhome/.cache/puppeteer"
 
 [functions]
@@ -138,9 +148,15 @@
   status = 301
   force = true
 
+# The previous target, codexbuildfreeofbase44-production.up.railway.app,
+# returns 404 "Application not found" — that Railway deployment is dead
+# (verified 2026-08-29). The live backend is the Fly app jworden-api
+# (https://jworden-api.fly.dev/health -> 200), which serves a superset of the
+# API this frontend calls. Any Netlify build of this repo proxied every API
+# call into a dead host; this points it at the backend that actually answers.
 [[redirects]]
   from = "/api/*"
-  to = "https://codexbuildfreeofbase44-production.up.railway.app/api/:splat"
+  to = "https://jworden-api.fly.dev/api/:splat"
   status = 200
   force = true
 
@@ -182,11 +198,11 @@
     Permissions-Policy        = "geolocation=(), microphone=(self), camera=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     # Content Security Policy — allows Google Ads/Analytics, Google Fonts,
-    # Railway backend API, optional Sentry. Inline scripts permitted because
+    # the Fly backend API (jworden-api), optional Sentry. Inline scripts permitted because
     # gtag init + the thewordenstandard robots-meta switch are inline in
     # index.html. Tightening to nonces would require nonce injection at
     # prerender time. data: + blob: kept for inline images / CSS-in-JS.
-    Content-Security-Policy   = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.googletagmanager.com; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://codexbuildfreeofbase44-production.up.railway.app https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.ingest.sentry.io https://*.sentry.io; frame-src 'self' https://www.google.com https://td.doubleclick.net https://bid.g.doubleclick.net; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy   = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.googletagmanager.com; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net; connect-src 'self' https://jworden-api.fly.dev https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.ingest.sentry.io https://*.sentry.io; frame-src 'self' https://www.google.com https://td.doubleclick.net https://bid.g.doubleclick.net; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/assets/*"

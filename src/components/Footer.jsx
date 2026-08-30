@@ -108,9 +108,9 @@ export default function Footer() {
               <div className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="w-4 h-4 text-primary mt-0.5" />
                 <span className="font-body text-sm">
-                  1601 Ware Bottom Spring Rd<br />
-                  Suite 214<br />
-                  Chester, VA 23836
+                  Serving Richmond &amp;<br />
+                  Central Virginia<br />
+                  Founded in Chester, VA — 1984
                 </span>
               </div>
             </div>
