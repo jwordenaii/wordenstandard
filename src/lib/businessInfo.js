@@ -134,7 +134,7 @@ export const SERVICE_AREAS = [
 ]
 
 export const FOUNDER = {
-  name:            'Gene W. George',
+  name:            'Gene George',
   brandName:       'Mr. Worden',
   jobTitle:        'Owner-Operator & 4th-Generation Master Paver',
   description:     'Started in the trade as a teenager working alongside family, carrying on a paving legacy established in 1984. Has personally managed residential, commercial, QSR (100+ KFC locations across Georgia and the Southeast), REIT, and municipal paving projects across more than a dozen states. Virginia Class A Contractor. Pavement Magazine Top 75. Best of Houzz 4x.',
